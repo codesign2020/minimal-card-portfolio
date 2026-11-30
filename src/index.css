@@ -1,12 +1,75 @@
 @import "tailwindcss";
 
+:root,
+[data-theme="dark"] {
+  --bg-stage: radial-gradient(circle at 54% 50%, #2D2D2D 0%, #222222 60%, #1B1B1B 100%);
+  --bg-solid: #222222;
+  --bg-header: rgba(31, 31, 31, 0.88);
+  --bg-surface: rgba(42, 42, 42, 0.82);
+  --bg-surface-elevated: #2E2E2E;
+  --bg-surface-muted: #262626;
+  --bg-chip: rgba(255, 255, 255, 0.05);
+  --bg-input: #1D1D1D;
+  --bg-pill-switch: #1C1C1C;
+  --text-primary: #F5F5F3;
+  --text-secondary: #D4D4D0;
+  --text-body: #A5A5A0;
+  --text-muted: #8E8E8A;
+  --text-faint: #6D6D69;
+  --text-ghost-num: #969692;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-hover: rgba(255, 255, 255, 0.42);
+  --hairline: rgba(255, 255, 255, 0.45);
+  --accent-bg: #F2F2F0;
+  --accent-bg-hover: #FFFFFF;
+  --accent-text: #1B1B1B;
+  --scrollbar-track: #1C1C1C;
+  --scrollbar-thumb: #404040;
+  --scrollbar-thumb-hover: #5A5A5A;
+}
+
+[data-theme="light"] {
+  --bg-stage: radial-gradient(circle at 54% 48%, #FAF9F5 0%, #F0EEE8 58%, #E5E2DA 100%);
+  --bg-solid: #F0EEE8;
+  --bg-header: rgba(246, 244, 239, 0.88);
+  --bg-surface: rgba(255, 255, 255, 0.82);
+  --bg-surface-elevated: #FFFFFF;
+  --bg-surface-muted: rgba(255, 255, 255, 0.62);
+  --bg-chip: rgba(24, 24, 22, 0.045);
+  --bg-input: #FAF9F6;
+  --bg-pill-switch: #E4E1D8;
+  --text-primary: #181816;
+  --text-secondary: #343430;
+  --text-body: #575751;
+  --text-muted: #76766F;
+  --text-faint: #92928A;
+  --text-ghost-num: #7A7A72;
+  --border-subtle: rgba(24, 24, 22, 0.10);
+  --border-strong: rgba(24, 24, 22, 0.20);
+  --border-hover: rgba(24, 24, 22, 0.45);
+  --hairline: rgba(24, 24, 22, 0.38);
+  --accent-bg: #181816;
+  --accent-bg-hover: #2E2E2A;
+  --accent-text: #F7F6F2;
+  --scrollbar-track: #EAE7DF;
+  --scrollbar-thumb: #C2BEB4;
+  --scrollbar-thumb-hover: #A5A095;
+}
+
 @layer base {
   body {
     font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-    background: radial-gradient(circle at 54% 50%, #2D2D2D 0%, #222222 60%, #1B1B1B 100%);
+    background: var(--bg-stage);
     background-attachment: fixed;
-    color: #F2F2F0;
+    color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
+    transition: background 0.35s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background: var(--accent-bg);
+    color: var(--accent-text);
   }
 }
 
@@ -28,18 +91,18 @@
   will-change: transform, filter, opacity;
 }
 
-/* Custom thin dark scrollbar */
+/* Custom thin themed scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #1C1C1C;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #404040;
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #5A5A5A;
+  background: var(--scrollbar-thumb-hover);
 }

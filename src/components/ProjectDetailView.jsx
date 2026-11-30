@@ -1,11 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X, CheckCircle2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Maximize2,
+  X,
+  CheckCircle2,
+  Sun,
+  Moon,
+  Quote,
+} from 'lucide-react';
 
 export default function ProjectDetailView({
   project,
   allProjects,
   onBack,
   onSelectProject,
+  theme = 'dark',
+  onToggleTheme,
+  testimonials = [],
 }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -16,22 +29,24 @@ export default function ProjectDetailView({
   const currentIdx = allProjects.findIndex((p) => p.id === project.id);
   const prevProject = allProjects[(currentIdx - 1 + allProjects.length) % allProjects.length];
   const nextProject = allProjects[(currentIdx + 1) % allProjects.length];
+  const matchedTestimonial = testimonials.find((t) => t.projectId === project.id);
+  const isLight = theme === 'light';
 
   return (
-    <div className="min-h-screen text-[#F2F2F0] pb-20">
+    <div className="min-h-screen text-[var(--text-primary)] pb-20">
       {/* Sticky Minimalist Header */}
-      <header className="sticky top-0 z-40 bg-[#1F1F1F]/90 backdrop-blur-md border-b border-white/10">
+      <header className="sticky top-0 z-40 bg-[var(--bg-header)] backdrop-blur-md border-b border-[var(--border-subtle)]">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-[12.5px] font-semibold tracking-wider uppercase text-[#F5F5F3] hover:text-white/70 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-[12.5px] font-semibold tracking-wider uppercase text-[var(--text-primary)] hover:opacity-70 transition-opacity cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             返回作品集
           </button>
 
-          <div className="hidden sm:flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#8E8E8A]">
+          <div className="hidden sm:flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] uppercase text-[var(--text-muted)]">
             <span>{project.num}</span>
             <span>·</span>
             <span>{project.categoryLabel}</span>
@@ -40,17 +55,28 @@ export default function ProjectDetailView({
           </div>
 
           <div className="flex items-center gap-2">
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={isLight ? '切换至暗色模式' : '切换至亮色模式'}
+                title={isLight ? '切换至暗色模式' : '切换至亮色模式'}
+                className="w-8 h-8 rounded-full border border-[var(--border-strong)] hover:border-[var(--border-hover)] bg-[var(--bg-chip)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                {isLight ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => onSelectProject(prevProject)}
-              className="rounded-full border border-white/15 hover:border-white/45 px-3 py-1.5 text-[11.5px] font-medium text-[#D4D4D0] transition-colors cursor-pointer"
+              className="rounded-full border border-[var(--border-strong)] hover:border-[var(--border-hover)] px-3 py-1.5 text-[11.5px] font-medium text-[var(--text-secondary)] transition-colors cursor-pointer"
             >
               上一个
             </button>
             <button
               type="button"
               onClick={() => onSelectProject(nextProject)}
-              className="rounded-full bg-[#F2F2F0] hover:bg-white text-[#1B1B1B] px-4 py-1.5 text-[11.5px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer"
+              className="rounded-full bg-[var(--accent-bg)] hover:bg-[var(--accent-bg-hover)] text-[var(--accent-text)] px-4 py-1.5 text-[11.5px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer"
             >
               下一个
               <ArrowRight className="w-3.5 h-3.5" />
@@ -64,21 +90,21 @@ export default function ProjectDetailView({
         <section className="space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-8 space-y-3">
-              <div className="flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase text-[#9A9A95]">
+              <div className="flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase text-[var(--text-muted)]">
                 <span>CASE STUDY {project.num}</span>
-                <span className="w-8 h-[1px] bg-white/30" />
+                <span className="w-8 h-[1px] bg-[var(--hairline)]" />
                 <span>{project.categoryLabel}</span>
               </div>
 
-              <div className="font-condensed text-[44px] sm:text-[62px] leading-[0.92] uppercase text-[#F5F5F3] tracking-wide">
+              <div className="font-condensed text-[44px] sm:text-[62px] leading-[0.92] uppercase text-[var(--text-primary)] tracking-wide">
                 {project.titleEn}
               </div>
 
-              <h1 className="text-[22px] sm:text-[28px] font-bold text-white/95">
+              <h1 className="text-[22px] sm:text-[28px] font-bold text-[var(--text-primary)]">
                 {project.titleCn}
               </h1>
 
-              <p className="text-[15px] leading-[1.78] text-[#A8A8A3] max-w-[680px]">
+              <p className="text-[15px] leading-[1.78] text-[var(--text-body)] max-w-[680px]">
                 {project.subtitle}
               </p>
             </div>
@@ -87,7 +113,7 @@ export default function ProjectDetailView({
               {project.deliverables.map((d) => (
                 <span
                   key={d}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11.5px] font-medium text-[#D4D4D0]"
+                  className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-chip)] px-3 py-1 text-[11.5px] font-medium text-[var(--text-secondary)]"
                 >
                   {d}
                 </span>
@@ -98,7 +124,11 @@ export default function ProjectDetailView({
           {/* Clickable Hero Visual Frame */}
           <div
             onClick={() => setLightboxOpen(true)}
-            className="relative rounded-[22px] overflow-hidden border border-white/12 bg-[#1A1A1A] shadow-[0_28px_70px_rgba(0,0,0,0.55)] cursor-zoom-in group"
+            className={`relative rounded-[22px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-input)] cursor-zoom-in group ${
+              isLight
+                ? 'shadow-[0_24px_60px_rgba(24,24,20,0.16)]'
+                : 'shadow-[0_28px_70px_rgba(0,0,0,0.55)]'
+            }`}
           >
             <img
               src={project.coverImg}
@@ -112,22 +142,34 @@ export default function ProjectDetailView({
           </div>
 
           {/* 4-Column Metadata Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-y border-white/12 py-5 text-[12.5px]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-y border-[var(--border-subtle)] py-5 text-[12.5px]">
             <div>
-              <div className="text-[10px] tracking-[0.2em] uppercase text-[#8A8A85]">担任角色</div>
-              <div className="font-semibold text-[#F2F2F0] mt-1">{project.role}</div>
+              <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--text-muted)]">
+                担任角色
+              </div>
+              <div className="font-semibold text-[var(--text-primary)] mt-1">{project.role}</div>
             </div>
             <div>
-              <div className="text-[10px] tracking-[0.2em] uppercase text-[#8A8A85]">项目年份</div>
-              <div className="font-semibold text-[#F2F2F0] mt-1">{project.year}</div>
+              <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--text-muted)]">
+                项目年份
+              </div>
+              <div className="font-semibold text-[var(--text-primary)] mt-1">{project.year}</div>
             </div>
             <div>
-              <div className="text-[10px] tracking-[0.2em] uppercase text-[#8A8A85]">覆盖平台</div>
-              <div className="font-semibold text-[#F2F2F0] mt-1">{project.platform}</div>
+              <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--text-muted)]">
+                覆盖平台
+              </div>
+              <div className="font-semibold text-[var(--text-primary)] mt-1">
+                {project.platform}
+              </div>
             </div>
             <div>
-              <div className="text-[10px] tracking-[0.2em] uppercase text-[#8A8A85]">所属分类</div>
-              <div className="font-semibold text-[#F2F2F0] mt-1">{project.categoryLabel}</div>
+              <div className="text-[10px] tracking-[0.2em] uppercase text-[var(--text-muted)]">
+                所属分类
+              </div>
+              <div className="font-semibold text-[var(--text-primary)] mt-1">
+                {project.categoryLabel}
+              </div>
             </div>
           </div>
 
@@ -136,12 +178,12 @@ export default function ProjectDetailView({
             {project.metrics.map((m) => (
               <div
                 key={m.label}
-                className="rounded-2xl bg-[#2A2A2A]/90 border border-white/10 p-6 space-y-1.5"
+                className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-1.5"
               >
-                <div className="font-condensed text-[42px] leading-none text-[#F5F5F3]">
+                <div className="font-condensed text-[42px] leading-none text-[var(--text-primary)]">
                   {m.value}
                 </div>
-                <div className="text-[12.5px] text-[#9E9E99]">{m.label}</div>
+                <div className="text-[12.5px] text-[var(--text-muted)]">{m.label}</div>
               </div>
             ))}
           </div>
@@ -149,24 +191,28 @@ export default function ProjectDetailView({
 
         {/* Challenge vs Solution Split */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="rounded-2xl bg-[#262626] border border-white/10 p-6 sm:p-7 space-y-3">
-            <div className="text-[10.5px] font-bold tracking-[0.22em] uppercase text-[#8E8E8A]">
+          <div className="rounded-2xl bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] p-6 sm:p-7 space-y-3">
+            <div className="text-[10.5px] font-bold tracking-[0.22em] uppercase text-[var(--text-muted)]">
               01 · CHALLENGE / 核心痛点
             </div>
-            <p className="text-[14.5px] leading-[1.82] text-[#D6D6D2]">{project.challenge}</p>
+            <p className="text-[14.5px] leading-[1.82] text-[var(--text-secondary)]">
+              {project.challenge}
+            </p>
           </div>
 
-          <div className="rounded-2xl bg-[#2E2E2E] border border-white/15 p-6 sm:p-7 space-y-3">
-            <div className="text-[10.5px] font-bold tracking-[0.22em] uppercase text-[#F5F5F3]">
+          <div className="rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-strong)] p-6 sm:p-7 space-y-3">
+            <div className="text-[10.5px] font-bold tracking-[0.22em] uppercase text-[var(--text-primary)]">
               02 · SOLUTION / 破局方案
             </div>
-            <p className="text-[14.5px] leading-[1.82] text-[#F2F2F0]">{project.solution}</p>
+            <p className="text-[14.5px] leading-[1.82] text-[var(--text-primary)]">
+              {project.solution}
+            </p>
           </div>
         </section>
 
         {/* 3 Highlights Breakdown */}
         <section className="space-y-5">
-          <div className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#8E8E8A]">
+          <div className="text-[11px] font-bold tracking-[0.22em] uppercase text-[var(--text-muted)]">
             03 · DESIGN BREAKDOWN / 核心交互与界面亮点
           </div>
 
@@ -174,31 +220,65 @@ export default function ProjectDetailView({
             {project.highlights.map((h) => (
               <div
                 key={h.title}
-                className="rounded-2xl bg-[#272727] border border-white/10 p-6 space-y-2.5 hover:border-white/25 transition-colors"
+                className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-2.5 hover:border-[var(--border-hover)] transition-colors"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#D4D4D0]" />
-                <h3 className="text-[15px] font-bold text-[#F5F5F3] pt-1">{h.title}</h3>
-                <p className="text-[13px] leading-[1.72] text-[#9E9E99]">{h.desc}</p>
+                <CheckCircle2 className="w-4 h-4 text-[var(--text-secondary)]" />
+                <h3 className="text-[15px] font-bold text-[var(--text-primary)] pt-1">{h.title}</h3>
+                <p className="text-[13px] leading-[1.72] text-[var(--text-body)]">{h.desc}</p>
               </div>
             ))}
           </div>
         </section>
 
+        {/* Stakeholder Endorsement (if matched) */}
+        {matchedTestimonial && (
+          <section className="space-y-4">
+            <div className="text-[11px] font-bold tracking-[0.22em] uppercase text-[var(--text-muted)]">
+              04 · STAKEHOLDER ENDORSEMENT / 合作方评价
+            </div>
+            <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] p-6 sm:p-8 space-y-5">
+              <div className="flex items-center justify-between gap-3">
+                <Quote className="w-5 h-5 text-[var(--text-muted)]" />
+                <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-chip)] px-3 py-1 text-[11px] font-semibold text-[var(--text-primary)]">
+                  {matchedTestimonial.badge}
+                </span>
+              </div>
+              <p className="text-[15px] sm:text-[16px] leading-[1.85] text-[var(--text-primary)]">
+                {matchedTestimonial.quote}
+              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border-subtle)] text-[12.5px]">
+                <div>
+                  <span className="font-bold text-[var(--text-primary)]">
+                    {matchedTestimonial.author}
+                  </span>
+                  <span className="text-[var(--text-muted)]">
+                    {' '}
+                    · {matchedTestimonial.role} @ {matchedTestimonial.company}
+                  </span>
+                </div>
+                <span className="text-[11px] text-[var(--text-faint)]">
+                  {matchedTestimonial.relation}
+                </span>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Bottom Next Project Card */}
         <section
           onClick={() => onSelectProject(nextProject)}
-          className="rounded-2xl bg-[#2A2A2A] border border-white/12 hover:border-white/35 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 cursor-pointer group transition-all"
+          className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-hover)] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 cursor-pointer group transition-all"
         >
           <div>
-            <div className="text-[10.5px] tracking-[0.22em] uppercase text-[#8E8E8A]">
+            <div className="text-[10.5px] tracking-[0.22em] uppercase text-[var(--text-muted)]">
               NEXT PROJECT · 下一个项目 ({nextProject.num})
             </div>
-            <div className="text-[20px] sm:text-[24px] font-bold text-[#F5F5F3] mt-1 group-hover:translate-x-1 transition-transform">
+            <div className="text-[20px] sm:text-[24px] font-bold text-[var(--text-primary)] mt-1 group-hover:translate-x-1 transition-transform">
               {nextProject.titleCn}
             </div>
           </div>
 
-          <span className="rounded-full bg-[#F2F2F0] text-[#1B1B1B] px-5 py-2.5 text-[12.5px] font-bold inline-flex items-center gap-1.5 shrink-0">
+          <span className="rounded-full bg-[var(--accent-bg)] group-hover:bg-[var(--accent-bg-hover)] text-[var(--accent-text)] px-5 py-2.5 text-[12.5px] font-bold inline-flex items-center gap-1.5 shrink-0 transition-colors">
             进入项目详情
             <ArrowUpRight className="w-4 h-4" />
           </span>
